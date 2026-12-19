@@ -187,3 +187,17 @@ before acting on it.
 
 Apache-2.0, matching the base model. Verify the base model's own terms before
 commercial use.
+
+## Release handles
+
+| where | handle |
+|---|---|
+| Hugging Face model | `Anannya31/toolgate-4b-lora` |
+| Hugging Face dataset | `Anannya31/toolgate-sufficiency` |
+| Kaggle model | `ananyamane/toolgate-4b/transformers/lora` |
+| GitHub | `KingKai31/toolgate-4b` |
+
+The Kaggle handle has four parts — owner, slug, framework, variation. A
+two-part handle is rejected outright by `kagglehub.model_upload`, and the slug
+is not freely renameable once created, so it is written down here and copied
+from here rather than retyped.

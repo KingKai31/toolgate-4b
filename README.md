@@ -4,8 +4,8 @@
 `CALL`, `CLARIFY`, `REFUSE`, `TEXT` — and, when it clarifies, names the exact
 schema parameter it is missing.**
 
-[Model](https://huggingface.co/FILL/toolgate-4b-lora) ·
-[Dataset](https://huggingface.co/datasets/FILL/toolgate-sufficiency) ·
+[Model](https://huggingface.co/Anannya31/toolgate-4b-lora) ·
+[Dataset](https://huggingface.co/datasets/Anannya31/toolgate-sufficiency) ·
 [Kaggle](FILL) ·
 [Model card](docs/MODEL_CARD.md) ·
 [Dataset card](docs/DATASET_CARD.md)
@@ -116,7 +116,7 @@ data mixture, and that will be stated here rather than quietly dropped.
 ## Reproduce
 
 ```bash
-git clone https://github.com/FILL/toolgate-4b && cd toolgate-4b
+git clone https://github.com/KingKai31/toolgate-4b && cd toolgate-4b
 python3 scripts/build_gold.py                 # frozen eval set -> scorer format
 python3 scripts/baselines.py                  # the floor, no model needed
 python3 -m eval.run_eval --gold eval/gold.jsonl \
