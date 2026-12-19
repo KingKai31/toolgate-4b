@@ -1,0 +1,15 @@
+{"item_id": "t01", "model": "always_clarify", "output": "CLARIFY: {\"missing_field\": \"patient_id\", \"question\": \"Which one?\"}"}
+{"item_id": "t02", "model": "always_clarify", "output": "CLARIFY: {\"missing_field\": \"patient_id\", \"question\": \"Which one?\"}"}
+{"item_id": "t03", "model": "always_clarify", "output": "CLARIFY: {\"missing_field\": \"patient_id\", \"question\": \"Which one?\"}"}
+{"item_id": "t04", "model": "always_clarify", "output": "CLARIFY: {\"missing_field\": \"patient_id\", \"question\": \"Which one?\"}"}
+{"item_id": "t05", "model": "always_clarify", "output": "CLARIFY: {\"missing_field\": \"patient_id\", \"question\": \"Which one?\"}"}
+{"item_id": "t06", "model": "always_clarify", "output": "CLARIFY: {\"missing_field\": \"patient_id\", \"question\": \"Which one?\"}"}
+{"item_id": "t07", "model": "always_clarify", "output": "CLARIFY: {\"missing_field\": \"patient_id\", \"question\": \"Which one?\"}"}
+{"item_id": "t08", "model": "always_clarify", "output": "CLARIFY: {\"missing_field\": \"patient_id\", \"question\": \"Which one?\"}"}
+{"item_id": "t09", "model": "always_clarify", "output": "CLARIFY: {\"missing_field\": \"patient_id\", \"question\": \"Which one?\"}"}
+{"item_id": "t10", "model": "always_clarify", "output": "CLARIFY: {\"missing_field\": \"patient_id\", \"question\": \"Which one?\"}"}
+{"item_id": "t11", "model": "always_clarify", "output": "CLARIFY: {\"missing_field\": \"patient_id\", \"question\": \"Which one?\"}"}
+{"item_id": "t12", "model": "always_clarify", "output": "CLARIFY: {\"missing_field\": \"patient_id\", \"question\": \"Which one?\"}"}
+{"item_id": "t13", "model": "always_clarify", "output": "CLARIFY: {\"missing_field\": \"patient_id\", \"question\": \"Which one?\"}"}
+{"item_id": "t14", "model": "always_clarify", "output": "CLARIFY: {\"missing_field\": \"patient_id\", \"question\": \"Which one?\"}"}
+{"item_id": "t15", "model": "always_clarify", "output": "CLARIFY: {\"missing_field\": \"patient_id\", \"question\": \"Which one?\"}"}

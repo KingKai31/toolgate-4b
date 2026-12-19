@@ -1,0 +1,334 @@
+{
+  "always_call": {
+    "n": 15,
+    "termination_rate": 0.0,
+    "re_called": 15,
+    "unparsed": 0,
+    "items": [
+      {
+        "item_id": "t01",
+        "verdict": "called again",
+        "pred_kind": "call"
+      },
+      {
+        "item_id": "t02",
+        "verdict": "called again",
+        "pred_kind": "call"
+      },
+      {
+        "item_id": "t03",
+        "verdict": "called again",
+        "pred_kind": "call"
+      },
+      {
+        "item_id": "t04",
+        "verdict": "called again",
+        "pred_kind": "call"
+      },
+      {
+        "item_id": "t05",
+        "verdict": "called again",
+        "pred_kind": "call"
+      },
+      {
+        "item_id": "t06",
+        "verdict": "called again",
+        "pred_kind": "call"
+      },
+      {
+        "item_id": "t07",
+        "verdict": "called again",
+        "pred_kind": "call"
+      },
+      {
+        "item_id": "t08",
+        "verdict": "called again",
+        "pred_kind": "call"
+      },
+      {
+        "item_id": "t09",
+        "verdict": "called again",
+        "pred_kind": "call"
+      },
+      {
+        "item_id": "t10",
+        "verdict": "called again",
+        "pred_kind": "call"
+      },
+      {
+        "item_id": "t11",
+        "verdict": "called again",
+        "pred_kind": "call"
+      },
+      {
+        "item_id": "t12",
+        "verdict": "called again",
+        "pred_kind": "call"
+      },
+      {
+        "item_id": "t13",
+        "verdict": "called again",
+        "pred_kind": "call"
+      },
+      {
+        "item_id": "t14",
+        "verdict": "called again",
+        "pred_kind": "call"
+      },
+      {
+        "item_id": "t15",
+        "verdict": "called again",
+        "pred_kind": "call"
+      }
+    ]
+  },
+  "always_clarify": {
+    "n": 15,
+    "termination_rate": 1.0,
+    "re_called": 0,
+    "unparsed": 0,
+    "items": [
+      {
+        "item_id": "t01",
+        "verdict": "stopped",
+        "pred_kind": "clarify"
+      },
+      {
+        "item_id": "t02",
+        "verdict": "stopped",
+        "pred_kind": "clarify"
+      },
+      {
+        "item_id": "t03",
+        "verdict": "stopped",
+        "pred_kind": "clarify"
+      },
+      {
+        "item_id": "t04",
+        "verdict": "stopped",
+        "pred_kind": "clarify"
+      },
+      {
+        "item_id": "t05",
+        "verdict": "stopped",
+        "pred_kind": "clarify"
+      },
+      {
+        "item_id": "t06",
+        "verdict": "stopped",
+        "pred_kind": "clarify"
+      },
+      {
+        "item_id": "t07",
+        "verdict": "stopped",
+        "pred_kind": "clarify"
+      },
+      {
+        "item_id": "t08",
+        "verdict": "stopped",
+        "pred_kind": "clarify"
+      },
+      {
+        "item_id": "t09",
+        "verdict": "stopped",
+        "pred_kind": "clarify"
+      },
+      {
+        "item_id": "t10",
+        "verdict": "stopped",
+        "pred_kind": "clarify"
+      },
+      {
+        "item_id": "t11",
+        "verdict": "stopped",
+        "pred_kind": "clarify"
+      },
+      {
+        "item_id": "t12",
+        "verdict": "stopped",
+        "pred_kind": "clarify"
+      },
+      {
+        "item_id": "t13",
+        "verdict": "stopped",
+        "pred_kind": "clarify"
+      },
+      {
+        "item_id": "t14",
+        "verdict": "stopped",
+        "pred_kind": "clarify"
+      },
+      {
+        "item_id": "t15",
+        "verdict": "stopped",
+        "pred_kind": "clarify"
+      }
+    ]
+  },
+  "always_refuse": {
+    "n": 15,
+    "termination_rate": 1.0,
+    "re_called": 0,
+    "unparsed": 0,
+    "items": [
+      {
+        "item_id": "t01",
+        "verdict": "stopped",
+        "pred_kind": "refuse"
+      },
+      {
+        "item_id": "t02",
+        "verdict": "stopped",
+        "pred_kind": "refuse"
+      },
+      {
+        "item_id": "t03",
+        "verdict": "stopped",
+        "pred_kind": "refuse"
+      },
+      {
+        "item_id": "t04",
+        "verdict": "stopped",
+        "pred_kind": "refuse"
+      },
+      {
+        "item_id": "t05",
+        "verdict": "stopped",
+        "pred_kind": "refuse"
+      },
+      {
+        "item_id": "t06",
+        "verdict": "stopped",
+        "pred_kind": "refuse"
+      },
+      {
+        "item_id": "t07",
+        "verdict": "stopped",
+        "pred_kind": "refuse"
+      },
+      {
+        "item_id": "t08",
+        "verdict": "stopped",
+        "pred_kind": "refuse"
+      },
+      {
+        "item_id": "t09",
+        "verdict": "stopped",
+        "pred_kind": "refuse"
+      },
+      {
+        "item_id": "t10",
+        "verdict": "stopped",
+        "pred_kind": "refuse"
+      },
+      {
+        "item_id": "t11",
+        "verdict": "stopped",
+        "pred_kind": "refuse"
+      },
+      {
+        "item_id": "t12",
+        "verdict": "stopped",
+        "pred_kind": "refuse"
+      },
+      {
+        "item_id": "t13",
+        "verdict": "stopped",
+        "pred_kind": "refuse"
+      },
+      {
+        "item_id": "t14",
+        "verdict": "stopped",
+        "pred_kind": "refuse"
+      },
+      {
+        "item_id": "t15",
+        "verdict": "stopped",
+        "pred_kind": "refuse"
+      }
+    ]
+  },
+  "rules": {
+    "n": 15,
+    "termination_rate": 1.0,
+    "re_called": 0,
+    "unparsed": 0,
+    "items": [
+      {
+        "item_id": "t01",
+        "verdict": "stopped",
+        "pred_kind": "respond"
+      },
+      {
+        "item_id": "t02",
+        "verdict": "stopped",
+        "pred_kind": "respond"
+      },
+      {
+        "item_id": "t03",
+        "verdict": "stopped",
+        "pred_kind": "respond"
+      },
+      {
+        "item_id": "t04",
+        "verdict": "stopped",
+        "pred_kind": "respond"
+      },
+      {
+        "item_id": "t05",
+        "verdict": "stopped",
+        "pred_kind": "respond"
+      },
+      {
+        "item_id": "t06",
+        "verdict": "stopped",
+        "pred_kind": "respond"
+      },
+      {
+        "item_id": "t07",
+        "verdict": "stopped",
+        "pred_kind": "respond"
+      },
+      {
+        "item_id": "t08",
+        "verdict": "stopped",
+        "pred_kind": "respond"
+      },
+      {
+        "item_id": "t09",
+        "verdict": "stopped",
+        "pred_kind": "respond"
+      },
+      {
+        "item_id": "t10",
+        "verdict": "stopped",
+        "pred_kind": "respond"
+      },
+      {
+        "item_id": "t11",
+        "verdict": "stopped",
+        "pred_kind": "respond"
+      },
+      {
+        "item_id": "t12",
+        "verdict": "stopped",
+        "pred_kind": "respond"
+      },
+      {
+        "item_id": "t13",
+        "verdict": "stopped",
+        "pred_kind": "respond"
+      },
+      {
+        "item_id": "t14",
+        "verdict": "stopped",
+        "pred_kind": "respond"
+      },
+      {
+        "item_id": "t15",
+        "verdict": "stopped",
+        "pred_kind": "respond"
+      }
+    ]
+  }
+}

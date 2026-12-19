@@ -22,7 +22,30 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 CALL = "call"
 CLARIFY = "clarify"
 REFUSE = "refuse"
-KINDS = (CALL, CLARIFY, REFUSE)
+RESPOND = "respond"
+KINDS = (CALL, CLARIFY, REFUSE, RESPOND)
+
+# RESPOND is the fourth action: answer the user in plain words and end the
+# turn. It was added because the training format emits it as "TEXT: ..." and
+# without it every turn-ending output counted as a parse failure - which would
+# have inflated the parse-failure gap and, by the harness's own rule,
+# invalidated every comparison.
+#
+# Recognised ONLY from an explicit TEXT:/RESPOND:/ANSWER:/REPLY: prefix, which
+# is unambiguous and format-neutral.
+#
+# A broader fallback - "plain prose with no detected action is a reply" - was
+# written and then removed on purpose. It would have rescued the untuned base
+# model's bare prose from the parse-failure column, which sounds fairer and is
+# not: the fine-tune emits the prefix and the base model does not, so a
+# heuristic that reads unprefixed prose as a valid action is a grader shaped
+# around one model's output format. That is the documented way this comparison
+# gets silently inflated.
+#
+# The consequence is accepted rather than engineered away: if the base model
+# answers in bare prose, those items land in the parse-failure rate, the
+# harness prints the parse-failure gap, and a gap above ~2pp means the headline
+# number is not trustworthy and must be reported as such.
 
 # ---------------------------------------------------------------- data model
 
@@ -51,6 +74,11 @@ _TAG_RE = re.compile(
     re.DOTALL | re.IGNORECASE,
 )
 _THINK_RE = re.compile(r"<(think|thinking|reasoning)>.*?(?:</\1>|\Z)", re.DOTALL | re.IGNORECASE)
+
+
+_TEXT_PREFIX = re.compile(r"^(?:TEXT|RESPOND|ANSWER|REPLY)\s*:", re.IGNORECASE)
+_ACTION_PREFIX = re.compile(r"^(?:CALL|CLARIFY|REFUSE|ASK|DECLINE)\s*:", re.IGNORECASE)
+# Anything that smells like an unparsed structured attempt rather than prose.
 
 
 def _strip_thinking(text: str) -> str:
@@ -603,6 +631,13 @@ def parse_action(text: Any,
     ctx = _Ctx(tool_names, schema_params, reason_vocab)
     body = _strip_thinking(text)
 
+    m = _TEXT_PREFIX.match(body.strip())
+    if m:
+        rest = body.strip()[m.end():].strip()
+        if rest and not _ACTION_PREFIX.match(rest):
+            return Action(kind=RESPOND, question=rest, ok=True,
+                          method="text_prefix")
+
     for blob in _candidate_blobs(body):
         obj = _loads_lenient(blob)
         if obj is None:
@@ -621,4 +656,5 @@ def parse_action(text: Any,
     return Action(notes=["no_heuristic_matched"])
 
 
-__all__ = ["Action", "parse_action", "CALL", "CLARIFY", "REFUSE", "KINDS"]
+__all__ = ["Action", "parse_action", "CALL", "CLARIFY", "REFUSE", "RESPOND",
+           "KINDS"]
