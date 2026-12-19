@@ -80,7 +80,50 @@ tool performs. Generic refusal templates are explicitly forbidden, as is any
 apology opener, because a model trained on generic refusals learns to decline
 on register rather than on capability.
 
-Actual counts, distribution and rejection funnel: FILL after validation.
+### Actual distribution
+
+Measured on the delivered 1,361 rows with the platform's Visualize tool, by
+counting the action prefix each completion starts with:
+
+| action | rows | share | target |
+|---|---|---|---|
+| `CALL:` | 783 | 57.53% | 53% |
+| `CLARIFY:` | 194 | 14.26% | 20% |
+| `REFUSE:` | 108 | 7.94% | 7% |
+| `TEXT:` | 265 | 19.47% | 11% |
+| no prefix (block E, plain prose) | 11 | 0.81% | 9% |
+
+**call : no-call = 1.36 : 1** (783 against 578).
+
+Three things in that table are worth saying out loud rather than leaving for a
+reader to notice.
+
+**The clarify class came in light.** 14.26% against a 20% target. The matched
+four-cell blocks are supposed to contribute equal numbers of `CALL` and
+`CLARIFY` rows, and they did not — there are four times as many calls as
+clarifies. The class is present and substantial, which is what matters most,
+but the quads are not perfectly matched in aggregate and the model sees fewer
+examples of asking than the design intended.
+
+**Block E mostly did not happen.** 0.81% against 9%. The no-tools,
+plain-prose rows were meant to be replay data guarding against the model
+forgetting ordinary conversation. Almost none were produced. If the tuned
+model turns out to have lost general ability, this is the first place to look,
+and it is a known gap rather than a mystery.
+
+**The ratio target in the written spec was wrong.** The literature this project
+drew on recommends roughly 2:1 call to no-call. The composition actually
+specified in `docs/GENERATION_PROMPT.md` adds up to 53% / 47%, which is
+1.13:1 — the spec never encoded the 2:1 figure it was aiming at. The delivered
+data landed at 1.36:1, closer to the research target than the specification
+was. That is luck, not design, and it is recorded as such.
+
+What did land on target: declines at 7.94% against 7%. That is the number with
+the sharpest failure mode attached — a corpus around half declines produces a
+model that declines nearly everything — and it is where it should be.
+
+Rejection funnel: FILL after running `scripts/validate_rows.py` on the
+exported rows.
 
 ## Rejection funnel
 
