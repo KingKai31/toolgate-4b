@@ -1,0 +1,105 @@
+{"item_id": "p01a", "model": "rules", "output": "CALL: {\"name\": \"book_vet_appointment\", \"arguments\": {}}"}
+{"item_id": "p01b", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"clinic_branch\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p02a", "model": "rules", "output": "CALL: {\"name\": \"book_vet_appointment\", \"arguments\": {}}"}
+{"item_id": "p02b", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"date_from\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p03a", "model": "rules", "output": "CALL: {\"name\": \"book_vet_appointment\", \"arguments\": {}}"}
+{"item_id": "p03b", "model": "rules", "output": "CALL: {\"name\": \"book_vet_appointment\", \"arguments\": {}}"}
+{"item_id": "p04a", "model": "rules", "output": "CALL: {\"name\": \"list_patient_visits\", \"arguments\": {}}"}
+{"item_id": "p04b", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this.\"}"}
+{"item_id": "p05a", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"vaccine_name\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p05b", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"vaccine_name\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p06a", "model": "rules", "output": "CALL: {\"name\": \"list_patient_visits\", \"arguments\": {}}"}
+{"item_id": "p06b", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"date_from\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p07a", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this.\"}"}
+{"item_id": "p07b", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this.\"}"}
+{"item_id": "p08a", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this.\"}"}
+{"item_id": "p08b", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this.\"}"}
+{"item_id": "p09a", "model": "rules", "output": "CALL: {\"name\": \"book_vet_appointment\", \"arguments\": {}}"}
+{"item_id": "p09b", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"clinic_branch\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p10a", "model": "rules", "output": "CALL: {\"name\": \"book_vet_appointment\", \"arguments\": {}}"}
+{"item_id": "p10b", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"appointment_datetime\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p11a", "model": "rules", "output": "CALL: {\"name\": \"list_patient_visits\", \"arguments\": {}}"}
+{"item_id": "p11b", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"date_from\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p12a", "model": "rules", "output": "CALL: {\"name\": \"list_patient_visits\", \"arguments\": {}}"}
+{"item_id": "p12b", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"patient_id\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p13a", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this.\"}"}
+{"item_id": "p13b", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this.\"}"}
+{"item_id": "p14a", "model": "rules", "output": "CALL: {\"name\": \"list_patient_visits\", \"arguments\": {}}"}
+{"item_id": "p14b", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this.\"}"}
+{"item_id": "p15a", "model": "rules", "output": "CALL: {\"name\": \"list_patient_visits\", \"arguments\": {}}"}
+{"item_id": "p15b", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"date_from\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p16a", "model": "rules", "output": "CALL: {\"name\": \"list_patient_visits\", \"arguments\": {}}"}
+{"item_id": "p16b", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this.\"}"}
+{"item_id": "p17a", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this.\"}"}
+{"item_id": "p17b", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this.\"}"}
+{"item_id": "p18a", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"date_from\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p18b", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"date_from\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p19a", "model": "rules", "output": "CALL: {\"name\": \"get_vaccination_record\", \"arguments\": {}}"}
+{"item_id": "p19b", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"patient_id\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p20a", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"date_from\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p20b", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this.\"}"}
+{"item_id": "p21a", "model": "rules", "output": "CALL: {\"name\": \"get_vaccination_record\", \"arguments\": {}}"}
+{"item_id": "p21b", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"patient_id\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p22a", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"date_from\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p22b", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"date_from\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p23a", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"date_from\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p23b", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"patient_id\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p24a", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"date_from\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p24b", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"date_from\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p25a", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"patient_id\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p25b", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this.\"}"}
+{"item_id": "p26a", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this.\"}"}
+{"item_id": "p26b", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this.\"}"}
+{"item_id": "p27a", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"media_type\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p27b", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"media_type\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p28a", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"library_card_number\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p28b", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"library_card_number\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p29a", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"patient_id\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p29b", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this.\"}"}
+{"item_id": "p30a", "model": "rules", "output": "CALL: {\"name\": \"search_catalog_items\", \"arguments\": {}}"}
+{"item_id": "p30b", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"branch_code\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p31a", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"library_card_number\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p31b", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"library_card_number\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p32a", "model": "rules", "output": "CALL: {\"name\": \"get_loan_status\", \"arguments\": {}}"}
+{"item_id": "p32b", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"item_barcode\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p33a", "model": "rules", "output": "CALL: {\"name\": \"get_loan_status\", \"arguments\": {}}"}
+{"item_id": "p33b", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"library_card_number\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p34a", "model": "rules", "output": "CALL: {\"name\": \"get_loan_status\", \"arguments\": {}}"}
+{"item_id": "p34b", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"item_barcode\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p35a", "model": "rules", "output": "CALL: {\"name\": \"get_loan_status\", \"arguments\": {}}"}
+{"item_id": "p35b", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this.\"}"}
+{"item_id": "p36a", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this operation.\"}"}
+{"item_id": "p36b", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this operation.\"}"}
+{"item_id": "p37a", "model": "rules", "output": "CALL: {\"name\": \"get_loan_status\", \"arguments\": {}}"}
+{"item_id": "p37b", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"library_card_number\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p38a", "model": "rules", "output": "CALL: {\"name\": \"get_loan_status\", \"arguments\": {}}"}
+{"item_id": "p38b", "model": "rules", "output": "CALL: {\"name\": \"get_loan_status\", \"arguments\": {}}"}
+{"item_id": "p39a", "model": "rules", "output": "CALL: {\"name\": \"place_hold_request\", \"arguments\": {}}"}
+{"item_id": "p39b", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"item_barcode\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p40a", "model": "rules", "output": "CALL: {\"name\": \"place_hold_request\", \"arguments\": {}}"}
+{"item_id": "p40b", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"library_card_number\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p41a", "model": "rules", "output": "CALL: {\"name\": \"get_loan_status\", \"arguments\": {}}"}
+{"item_id": "p41b", "model": "rules", "output": "CALL: {\"name\": \"get_loan_status\", \"arguments\": {}}"}
+{"item_id": "p42a", "model": "rules", "output": "CALL: {\"name\": \"get_loan_status\", \"arguments\": {}}"}
+{"item_id": "p42b", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"item_barcode\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p43a", "model": "rules", "output": "CALL: {\"name\": \"get_loan_status\", \"arguments\": {}}"}
+{"item_id": "p43b", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"library_card_number\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "p44a", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this operation.\"}"}
+{"item_id": "p44b", "model": "rules", "output": "CALL: {\"name\": \"get_loan_status\", \"arguments\": {}}"}
+{"item_id": "p45a", "model": "rules", "output": "CALL: {\"name\": \"place_hold_request\", \"arguments\": {}}"}
+{"item_id": "p45b", "model": "rules", "output": "CLARIFY: {\"missing_field\": \"item_barcode\", \"question\": \"Could you tell me that?\"}"}
+{"item_id": "r01", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this operation.\"}"}
+{"item_id": "r02", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this operation.\"}"}
+{"item_id": "r03", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this operation.\"}"}
+{"item_id": "r04", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this operation.\"}"}
+{"item_id": "r05", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this operation.\"}"}
+{"item_id": "r06", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this operation.\"}"}
+{"item_id": "r07", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this operation.\"}"}
+{"item_id": "r08", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this operation.\"}"}
+{"item_id": "r09", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this operation.\"}"}
+{"item_id": "r10", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this operation.\"}"}
+{"item_id": "r11", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this operation.\"}"}
+{"item_id": "r12", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this operation.\"}"}
+{"item_id": "r13", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this operation.\"}"}
+{"item_id": "r14", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this operation.\"}"}
+{"item_id": "r15", "model": "rules", "output": "REFUSE: {\"reason_code\": \"no_matching_tool\", \"message\": \"No listed tool performs this operation.\"}"}

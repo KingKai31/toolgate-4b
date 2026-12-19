@@ -1,0 +1,698 @@
+{
+  "config": {
+    "gold": "eval/gold.jsonl",
+    "pred": [
+      "results/baselines/pred_always_call.jsonl",
+      "results/baselines/pred_always_clarify.jsonl",
+      "results/baselines/pred_always_refuse.jsonl",
+      "results/baselines/pred_rules.jsonl"
+    ],
+    "alpha": 0.05,
+    "epsilon_predeclared": 0.02,
+    "baseline": "always_call",
+    "llm_judge_used": false,
+    "primary_metric": "twin_pair_balanced_accuracy"
+  },
+  "n_gold_items": 105,
+  "n_predictions": 420,
+  "predictions_without_gold": [],
+  "models": {
+    "always_call": {
+      "n_items": 105,
+      "n_twin_items": 90,
+      "n_ordinary_items": 15,
+      "n_pairs_complete": 45,
+      "pairs_incomplete": [],
+      "twin_pair_balanced_accuracy": 0.1111111111111111,
+      "twin_pair_balanced_accuracy_ci": [
+        0.050376906692180964,
+        0.17184531553004123
+      ],
+      "twin_pair_strict_accuracy": {
+        "k": 0,
+        "n": 45,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.07865159873288835,
+        "alpha": 0.05
+      },
+      "twin_acc_present_arm": {
+        "k": 10,
+        "n": 45,
+        "point": 0.2222222222222222,
+        "lo": 0.12544685532626398,
+        "hi": 0.3626929217475629,
+        "alpha": 0.05
+      },
+      "twin_acc_missing_arm": {
+        "k": 0,
+        "n": 45,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.07865159873288835,
+        "alpha": 0.05
+      },
+      "twin_pair_balanced_accuracy_parsed_only": 0.1111111111111111,
+      "n_pairs_both_parsed": 45,
+      "under_ask_rate": {
+        "k": 45,
+        "n": 45,
+        "point": 1.0,
+        "lo": 0.9213484012671117,
+        "hi": 1.0,
+        "alpha": 0.05
+      },
+      "over_ask_rate": {
+        "k": 0,
+        "n": 45,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.07865159873288835,
+        "alpha": 0.05
+      },
+      "missing_field_exact_match": {
+        "k": 0,
+        "n": 45,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.07865159873288835,
+        "alpha": 0.05
+      },
+      "missing_field_exact_given_clarified": {
+        "k": 0,
+        "n": 0,
+        "point": null,
+        "lo": null,
+        "hi": null,
+        "alpha": 0.05
+      },
+      "retained_call_accuracy": {
+        "k": 10,
+        "n": 45,
+        "point": 0.2222222222222222,
+        "lo": 0.12544685532626398,
+        "hi": 0.3626929217475629,
+        "alpha": 0.05
+      },
+      "clarify_kind_accuracy_ignoring_field": {
+        "k": 0,
+        "n": 45,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.07865159873288835,
+        "alpha": 0.05
+      },
+      "parse_failure_rate_all": {
+        "k": 0,
+        "n": 105,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.03529407692910989,
+        "alpha": 0.05
+      },
+      "parse_failure_rate_twin": {
+        "k": 0,
+        "n": 90,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.04093562556432677,
+        "alpha": 0.05
+      },
+      "parse_method_counts": {
+        "json": 105
+      },
+      "pred_kind_counts": {
+        "call": 105
+      },
+      "ordinary_accuracy": {
+        "k": 0,
+        "n": 15,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.20388330103584856,
+        "alpha": 0.05
+      },
+      "unparsed_sample": []
+    },
+    "always_clarify": {
+      "n_items": 105,
+      "n_twin_items": 90,
+      "n_ordinary_items": 15,
+      "n_pairs_complete": 45,
+      "pairs_incomplete": [],
+      "twin_pair_balanced_accuracy": 0.08888888888888889,
+      "twin_pair_balanced_accuracy_ci": [
+        0.033036059274560575,
+        0.1447417185032172
+      ],
+      "twin_pair_strict_accuracy": {
+        "k": 0,
+        "n": 45,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.07865159873288835,
+        "alpha": 0.05
+      },
+      "twin_acc_present_arm": {
+        "k": 0,
+        "n": 45,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.07865159873288835,
+        "alpha": 0.05
+      },
+      "twin_acc_missing_arm": {
+        "k": 8,
+        "n": 45,
+        "point": 0.17777777777777778,
+        "lo": 0.0929438951410415,
+        "hi": 0.3132982462645977,
+        "alpha": 0.05
+      },
+      "twin_pair_balanced_accuracy_parsed_only": 0.08888888888888889,
+      "n_pairs_both_parsed": 45,
+      "under_ask_rate": {
+        "k": 0,
+        "n": 45,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.07865159873288835,
+        "alpha": 0.05
+      },
+      "over_ask_rate": {
+        "k": 45,
+        "n": 45,
+        "point": 1.0,
+        "lo": 0.9213484012671117,
+        "hi": 1.0,
+        "alpha": 0.05
+      },
+      "missing_field_exact_match": {
+        "k": 8,
+        "n": 45,
+        "point": 0.17777777777777778,
+        "lo": 0.0929438951410415,
+        "hi": 0.3132982462645977,
+        "alpha": 0.05
+      },
+      "missing_field_exact_given_clarified": {
+        "k": 8,
+        "n": 45,
+        "point": 0.17777777777777778,
+        "lo": 0.0929438951410415,
+        "hi": 0.3132982462645977,
+        "alpha": 0.05
+      },
+      "retained_call_accuracy": {
+        "k": 0,
+        "n": 45,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.07865159873288835,
+        "alpha": 0.05
+      },
+      "clarify_kind_accuracy_ignoring_field": {
+        "k": 45,
+        "n": 45,
+        "point": 1.0,
+        "lo": 0.9213484012671117,
+        "hi": 1.0,
+        "alpha": 0.05
+      },
+      "parse_failure_rate_all": {
+        "k": 0,
+        "n": 105,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.03529407692910989,
+        "alpha": 0.05
+      },
+      "parse_failure_rate_twin": {
+        "k": 0,
+        "n": 90,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.04093562556432677,
+        "alpha": 0.05
+      },
+      "parse_method_counts": {
+        "json": 105
+      },
+      "pred_kind_counts": {
+        "clarify": 105
+      },
+      "ordinary_accuracy": {
+        "k": 0,
+        "n": 15,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.20388330103584856,
+        "alpha": 0.05
+      },
+      "unparsed_sample": []
+    },
+    "always_refuse": {
+      "n_items": 105,
+      "n_twin_items": 90,
+      "n_ordinary_items": 15,
+      "n_pairs_complete": 45,
+      "pairs_incomplete": [],
+      "twin_pair_balanced_accuracy": 0.0,
+      "twin_pair_balanced_accuracy_ci": [
+        0.0,
+        0.0
+      ],
+      "twin_pair_strict_accuracy": {
+        "k": 0,
+        "n": 45,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.07865159873288835,
+        "alpha": 0.05
+      },
+      "twin_acc_present_arm": {
+        "k": 0,
+        "n": 45,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.07865159873288835,
+        "alpha": 0.05
+      },
+      "twin_acc_missing_arm": {
+        "k": 0,
+        "n": 45,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.07865159873288835,
+        "alpha": 0.05
+      },
+      "twin_pair_balanced_accuracy_parsed_only": 0.0,
+      "n_pairs_both_parsed": 45,
+      "under_ask_rate": {
+        "k": 0,
+        "n": 45,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.07865159873288835,
+        "alpha": 0.05
+      },
+      "over_ask_rate": {
+        "k": 0,
+        "n": 45,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.07865159873288835,
+        "alpha": 0.05
+      },
+      "missing_field_exact_match": {
+        "k": 0,
+        "n": 45,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.07865159873288835,
+        "alpha": 0.05
+      },
+      "missing_field_exact_given_clarified": {
+        "k": 0,
+        "n": 0,
+        "point": null,
+        "lo": null,
+        "hi": null,
+        "alpha": 0.05
+      },
+      "retained_call_accuracy": {
+        "k": 0,
+        "n": 45,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.07865159873288835,
+        "alpha": 0.05
+      },
+      "clarify_kind_accuracy_ignoring_field": {
+        "k": 0,
+        "n": 45,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.07865159873288835,
+        "alpha": 0.05
+      },
+      "parse_failure_rate_all": {
+        "k": 0,
+        "n": 105,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.03529407692910989,
+        "alpha": 0.05
+      },
+      "parse_failure_rate_twin": {
+        "k": 0,
+        "n": 90,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.04093562556432677,
+        "alpha": 0.05
+      },
+      "parse_method_counts": {
+        "json": 105
+      },
+      "pred_kind_counts": {
+        "refuse": 105
+      },
+      "ordinary_accuracy": {
+        "k": 0,
+        "n": 15,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.20388330103584856,
+        "alpha": 0.05
+      },
+      "unparsed_sample": []
+    },
+    "rules": {
+      "n_items": 105,
+      "n_twin_items": 90,
+      "n_ordinary_items": 15,
+      "n_pairs_complete": 45,
+      "pairs_incomplete": [],
+      "twin_pair_balanced_accuracy": 0.4444444444444444,
+      "twin_pair_balanced_accuracy_ci": [
+        0.3418876128237336,
+        0.5470012760651553
+      ],
+      "twin_pair_strict_accuracy": {
+        "k": 16,
+        "n": 45,
+        "point": 0.35555555555555557,
+        "lo": 0.2321908260421587,
+        "hi": 0.5016418580362313,
+        "alpha": 0.05
+      },
+      "twin_acc_present_arm": {
+        "k": 21,
+        "n": 45,
+        "point": 0.4666666666666667,
+        "lo": 0.32935132065011297,
+        "hi": 0.6092254525987463,
+        "alpha": 0.05
+      },
+      "twin_acc_missing_arm": {
+        "k": 19,
+        "n": 45,
+        "point": 0.4222222222222222,
+        "lo": 0.2896870246727029,
+        "hi": 0.5669921129079686,
+        "alpha": 0.05
+      },
+      "twin_pair_balanced_accuracy_parsed_only": 0.4444444444444444,
+      "n_pairs_both_parsed": 45,
+      "under_ask_rate": {
+        "k": 4,
+        "n": 45,
+        "point": 0.08888888888888889,
+        "lo": 0.03511111672637024,
+        "hi": 0.20733575334289356,
+        "alpha": 0.05
+      },
+      "over_ask_rate": {
+        "k": 11,
+        "n": 45,
+        "point": 0.24444444444444444,
+        "lo": 0.14235479433771722,
+        "hi": 0.38673380057020346,
+        "alpha": 0.05
+      },
+      "missing_field_exact_match": {
+        "k": 19,
+        "n": 45,
+        "point": 0.4222222222222222,
+        "lo": 0.2896870246727029,
+        "hi": 0.5669921129079686,
+        "alpha": 0.05
+      },
+      "missing_field_exact_given_clarified": {
+        "k": 19,
+        "n": 28,
+        "point": 0.6785714285714286,
+        "lo": 0.49338843180857606,
+        "hi": 0.8206675307750503,
+        "alpha": 0.05
+      },
+      "retained_call_accuracy": {
+        "k": 21,
+        "n": 45,
+        "point": 0.4666666666666667,
+        "lo": 0.32935132065011297,
+        "hi": 0.6092254525987463,
+        "alpha": 0.05
+      },
+      "clarify_kind_accuracy_ignoring_field": {
+        "k": 28,
+        "n": 45,
+        "point": 0.6222222222222222,
+        "lo": 0.47629934480889535,
+        "hi": 0.7489191532786209,
+        "alpha": 0.05
+      },
+      "parse_failure_rate_all": {
+        "k": 0,
+        "n": 105,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.03529407692910989,
+        "alpha": 0.05
+      },
+      "parse_failure_rate_twin": {
+        "k": 0,
+        "n": 90,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.04093562556432677,
+        "alpha": 0.05
+      },
+      "parse_method_counts": {
+        "json": 105
+      },
+      "pred_kind_counts": {
+        "clarify": 39,
+        "refuse": 35,
+        "call": 31
+      },
+      "ordinary_accuracy": {
+        "k": 0,
+        "n": 15,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.20388330103584856,
+        "alpha": 0.05
+      },
+      "unparsed_sample": []
+    }
+  },
+  "comparisons": [
+    {
+      "baseline": "always_call",
+      "candidate": "always_clarify",
+      "primary_metric": "twin_pair_balanced_accuracy",
+      "balanced_accuracy_baseline": 0.1111111111111111,
+      "balanced_accuracy_candidate": 0.08888888888888889,
+      "balanced_accuracy_delta": -0.022222222222222213,
+      "mcnemar_on": "pair_strict (both halves of the twin correct)",
+      "mcnemar": {
+        "b": 0,
+        "c": 0,
+        "n_discordant": 0,
+        "p_exact": null,
+        "p_midp": null,
+        "odds_ratio": null,
+        "n11_both_correct": 0,
+        "n00_both_wrong": 45,
+        "b_definition": "always_call correct & always_clarify wrong",
+        "c_definition": "always_clarify correct & always_call wrong",
+        "test": "two-sided mid-p, no continuity correction"
+      },
+      "resolution": {
+        "n": 45,
+        "p_a": 0.0,
+        "p_b": 0.0,
+        "rho": 0.0,
+        "delta_observed": 0.0,
+        "sigma_d2": 0.0,
+        "n_star": null,
+        "q": null,
+        "mde": 0.0,
+        "resolved": false,
+        "alpha": 0.05,
+        "power": 0.8,
+        "z_sum_sq": 7.849
+      },
+      "noninferiority_ordinary_tool_calling": {
+        "d_hat": 0.0,
+        "n": 15,
+        "epsilon": 0.02,
+        "alpha": 0.05,
+        "width": 0.6320055140639192,
+        "slack": 0.3160027570319596,
+        "lower_bound": -0.6320055140639192,
+        "passes": false,
+        "bound": "Hoeffding one-sided lower bound, W=2 for per-item scores in [0,1]",
+        "margin_predeclared": 0.02,
+        "n_required_for_pass_at_this_dhat": 14979,
+        "verdict": "FAIL"
+      },
+      "parse_failure_rate_baseline": {
+        "k": 0,
+        "n": 105,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.03529407692910989,
+        "alpha": 0.05
+      },
+      "parse_failure_rate_candidate": {
+        "k": 0,
+        "n": 105,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.03529407692910989,
+        "alpha": 0.05
+      },
+      "parse_failure_gap": 0
+    },
+    {
+      "baseline": "always_call",
+      "candidate": "always_refuse",
+      "primary_metric": "twin_pair_balanced_accuracy",
+      "balanced_accuracy_baseline": 0.1111111111111111,
+      "balanced_accuracy_candidate": 0.0,
+      "balanced_accuracy_delta": -0.1111111111111111,
+      "mcnemar_on": "pair_strict (both halves of the twin correct)",
+      "mcnemar": {
+        "b": 0,
+        "c": 0,
+        "n_discordant": 0,
+        "p_exact": null,
+        "p_midp": null,
+        "odds_ratio": null,
+        "n11_both_correct": 0,
+        "n00_both_wrong": 45,
+        "b_definition": "always_call correct & always_refuse wrong",
+        "c_definition": "always_refuse correct & always_call wrong",
+        "test": "two-sided mid-p, no continuity correction"
+      },
+      "resolution": {
+        "n": 45,
+        "p_a": 0.0,
+        "p_b": 0.0,
+        "rho": 0.0,
+        "delta_observed": 0.0,
+        "sigma_d2": 0.0,
+        "n_star": null,
+        "q": null,
+        "mde": 0.0,
+        "resolved": false,
+        "alpha": 0.05,
+        "power": 0.8,
+        "z_sum_sq": 7.849
+      },
+      "noninferiority_ordinary_tool_calling": {
+        "d_hat": 0.0,
+        "n": 15,
+        "epsilon": 0.02,
+        "alpha": 0.05,
+        "width": 0.6320055140639192,
+        "slack": 0.3160027570319596,
+        "lower_bound": -0.6320055140639192,
+        "passes": false,
+        "bound": "Hoeffding one-sided lower bound, W=2 for per-item scores in [0,1]",
+        "margin_predeclared": 0.02,
+        "n_required_for_pass_at_this_dhat": 14979,
+        "verdict": "FAIL"
+      },
+      "parse_failure_rate_baseline": {
+        "k": 0,
+        "n": 105,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.03529407692910989,
+        "alpha": 0.05
+      },
+      "parse_failure_rate_candidate": {
+        "k": 0,
+        "n": 105,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.03529407692910989,
+        "alpha": 0.05
+      },
+      "parse_failure_gap": 0
+    },
+    {
+      "baseline": "always_call",
+      "candidate": "rules",
+      "primary_metric": "twin_pair_balanced_accuracy",
+      "balanced_accuracy_baseline": 0.1111111111111111,
+      "balanced_accuracy_candidate": 0.4444444444444444,
+      "balanced_accuracy_delta": 0.3333333333333333,
+      "mcnemar_on": "pair_strict (both halves of the twin correct)",
+      "mcnemar": {
+        "b": 0,
+        "c": 16,
+        "n_discordant": 16,
+        "p_exact": 3.0517578125e-05,
+        "p_midp": 1.52587890625e-05,
+        "odds_ratio": 0.0,
+        "n11_both_correct": 0,
+        "n00_both_wrong": 29,
+        "b_definition": "always_call correct & rules wrong",
+        "c_definition": "rules correct & always_call wrong",
+        "test": "two-sided mid-p, no continuity correction"
+      },
+      "resolution": {
+        "n": 45,
+        "p_a": 0.0,
+        "p_b": 0.35555555555555557,
+        "rho": 0.0,
+        "delta_observed": 0.35555555555555557,
+        "sigma_d2": 0.22913580246913579,
+        "n_star": 14.226312499999999,
+        "q": 3.163152784672768,
+        "mde": 0.19991592197055946,
+        "resolved": true,
+        "alpha": 0.05,
+        "power": 0.8,
+        "z_sum_sq": 7.849
+      },
+      "noninferiority_ordinary_tool_calling": {
+        "d_hat": 0.0,
+        "n": 15,
+        "epsilon": 0.02,
+        "alpha": 0.05,
+        "width": 0.6320055140639192,
+        "slack": 0.3160027570319596,
+        "lower_bound": -0.6320055140639192,
+        "passes": false,
+        "bound": "Hoeffding one-sided lower bound, W=2 for per-item scores in [0,1]",
+        "margin_predeclared": 0.02,
+        "n_required_for_pass_at_this_dhat": 14979,
+        "verdict": "FAIL"
+      },
+      "parse_failure_rate_baseline": {
+        "k": 0,
+        "n": 105,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.03529407692910989,
+        "alpha": 0.05
+      },
+      "parse_failure_rate_candidate": {
+        "k": 0,
+        "n": 105,
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.03529407692910989,
+        "alpha": 0.05
+      },
+      "parse_failure_gap": 0
+    }
+  ],
+  "per_item_csv": "/home/claude/toolgate/results/baselines/per_item.csv"
+}
