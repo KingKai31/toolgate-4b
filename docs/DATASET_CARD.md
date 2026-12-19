@@ -118,7 +118,30 @@ specified in `docs/GENERATION_PROMPT.md` adds up to 53% / 47%, which is
 data landed at 1.36:1, closer to the research target than the specification
 was. That is luck, not design, and it is recorded as such.
 
-What did land on target: declines at 7.94% against 7%. That is the number with
+### Clarify-target diversity — the check that matters most
+
+Also measured with Visualize, over the 194 `CLARIFY` completions:
+
+| measure | value |
+|---|---|
+| distinct `missing_field` values | **141** |
+| fields appearing exactly once | 112 |
+| share of clarify rows covered by the top 15 fields | ~28% (54 rows) |
+| share covered by the top 5 fields | ~15% |
+| most frequent field (`effective_date`) | 10 rows, ~5% |
+| next most frequent (`time_slot`) | 6 rows |
+
+This is the training-side mirror of the check run on the frozen eval set, and
+it is the one that decides whether the task is real. If a handful of fields
+dominated the clarify rows, the model could score well by learning *which
+field to name* rather than *that something is absent* — a positional shortcut
+that would look like competence and generalise to nothing.
+
+141 distinct targets across 194 rows, with 112 appearing exactly once and the
+most common at 5%, leaves no shortcut to learn. A model that does well on this
+has to be reading the request against the schema.
+
+What else landed on target: declines at 7.94% against 7%. That is the number with
 the sharpest failure mode attached — a corpus around half declines produces a
 model that declines nearly everything — and it is where it should be.
 
