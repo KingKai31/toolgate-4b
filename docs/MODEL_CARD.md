@@ -101,7 +101,31 @@ The rule-based row is deterministic, has no learned parameters, and was written
 from the tool descriptions alone. **It is the number this adapter has to beat
 to have earned anything.**
 
-### Base vs tuned
+### The platform's own number, first
+
+AutoScientist reports a head-to-head **win rate on its own held-out split**:
+
+| | win rate |
+|---|---|
+| base (`Qwen/Qwen3.5-4B`) | 47 |
+| adapted (this adapter) | **53** |
+
+That is a **6-point margin, and it is modest** — 53 against 47 is close to a
+coin flip. It is reported here first, before anything measured in this repo,
+because it is the number the platform computed without any involvement from
+the author, and burying it under a more flattering one would be the obvious
+way to mislead.
+
+Two things it is not. It is **not** the metric this project is about: it is a
+general pairwise preference over the platform's split, not slot-level
+clarification accuracy over twin pairs. And it is **not** computed on the
+frozen 120-item set below, which uses schema-disjoint tools the model never
+saw. The two numbers measure different things and must not be presented as one.
+
+A 6-point win rate is consistent with the pre-registered expectation of a
+single-digit gain. It is not consistent with any claim of a large improvement.
+
+### Base vs tuned, on the frozen eval set
 
 | metric | base | ToolGate-4B | Δ |
 |---|---|---|---|
@@ -181,6 +205,8 @@ before acting on it.
 | Loss | assistant tokens only |
 | Seed | FILL |
 | Dataset | `tool_use_action_decisions`, 1,361 rows, no augmentation |
+| Trained model id | `adaption_qwen3_5_4b_tool_use_action_decision_3448d877` |
+| Platform win rate | base 47, adapted 53 (platform's own split) |
 | Platform | Adaption — Invent a Dataset (generation), AutoScientist (LoRA SFT), Visualize (analysis) |
 
 ## License
