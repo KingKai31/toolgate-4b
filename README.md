@@ -117,16 +117,16 @@ data mixture, and that will be stated here rather than quietly dropped.
 
 ```bash
 git clone https://github.com/KingKai31/toolgate-4b && cd toolgate-4b
-python3 scripts/build_gold.py                 # frozen eval set -> scorer format
-python3 scripts/baselines.py                  # the floor, no model needed
-python3 -m eval.run_eval --gold eval/gold.jsonl \
-        --pred results/baselines/pred_*.jsonl \
-        --baseline always_call --epsilon 0.02 \
-        --out-json results/baselines/report.json \
-        --out-csv  results/baselines/per_item.csv
-python3 scripts/kind_report.py                # the wiring check
-python3 -m tests.test_eval                    # harness self-test
+make reproduce
 ```
+
+`make reproduce` runs the harness self-test, the row-filter fixture, the
+frozen eval set through the scorer, and the full baseline floor. No GPU, no
+model, no network. It is the whole of the no-training half of this repo and it
+takes seconds.
+
+The non-inferiority margin is declared in the `Makefile` as `EPS := 0.02`, so
+it is fixed in version control rather than chosen after seeing a result.
 
 Every rate in every table is recomputable from `per_item.csv`, which carries a
 0/1 row per item per model. If a table disagrees with the CSV, the CSV is right.
