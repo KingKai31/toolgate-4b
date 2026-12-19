@@ -113,3 +113,37 @@ nothing.
 - Do not delete the `FILL` rows quietly to make the table look complete. A
   reviewer reads a missing row as something hidden; "not measured" reads as
   honest.
+
+---
+
+## Appendix — the API route
+
+Adaption exposes an API that covers the whole of tonight, and the workspace can
+reach `adaptionlabs.ai` directly (HTTP 200). From their API reference:
+
+- **Datasets** — get status, download, get export links
+- **AutoScientist** — create (this is the training launch), get, list, download
+- **Models** — list
+
+That matters because it would make the rest of tonight **browser-independent**.
+If the connection drops again, every remaining step could be a script instead
+of a sequence of clicks, and a script does not care whether a laptop is asleep.
+
+What it needs is an API key, which lives behind the **API** tab on a dataset's
+page in the app. The auth scheme is not stated in the public docs, so the exact
+header has to be read off that tab.
+
+**This is a decision, not a recommendation.** The standing rule in this project
+is that secrets never go into chat, and an API key is a secret. Three ways to
+honour that, in order of preference:
+
+1. **Keep clicking.** The UI route works and is already proven. No key moves
+   anywhere.
+2. **You run the commands.** Claude writes the exact `curl` lines with a
+   placeholder; you export the key in your own terminal and paste back only the
+   output. The key never leaves your machine.
+3. **Share the key.** Fastest and fully automatic, and it relaxes a rule you
+   set for good reason. If you do, revoke and reissue afterwards.
+
+Option 2 is the one to reach for if the browser keeps dropping. It costs a
+little back-and-forth and gives up nothing.
