@@ -1,0 +1,8 @@
+eval_set.jsonl and toolpool_eval.json were written and frozen before any
+training data was generated.
+
+frozen_at_utc: 2026-12-19T09:54:57Z
+eval_set_sha256:   637bbf7d7190aaf4126cd88011c613ba82a308be0d13dde0154a57bad0cc7526
+toolpool_eval_sha: ba239bb68b70a324fa6e08a55e31b2f547e4083d5ad2711a59fbacf588a03eca
+items: 120 (45 twin pairs = 90, 15 refuse, 15 turn-end)
+authored: by hand, one request at a time; no generator, no template, no LLM loop.

@@ -1,0 +1,290 @@
+{
+  "pool": "training",
+  "domains": ["banking_payments", "calendar_scheduling", "logistics_delivery", "hr_leave", "support_ticketing", "smart_home"],
+  "tools": [
+    {
+      "name": "list_account_transactions",
+      "description": "List posted and pending transactions for one bank account over a date range. Returns up to 200 rows, newest first. Use get_transaction_details for the full record of a single transaction.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "account_id": {"type": "string", "description": "Internal account identifier, e.g. 'acct_88213'. Not the printed account number."},
+          "start_date": {"type": "string", "format": "date", "description": "Inclusive start of the range, YYYY-MM-DD."},
+          "end_date": {"type": "string", "format": "date", "description": "Inclusive end of the range, YYYY-MM-DD. Defaults to today."},
+          "min_amount": {"type": "number", "description": "Only return transactions whose absolute value is at least this amount."},
+          "category": {"type": "string", "enum": ["groceries", "transport", "utilities", "dining", "salary", "transfer", "fees", "other"]},
+          "include_pending": {"type": "boolean", "default": true}
+        },
+        "required": ["account_id", "start_date"]
+      }
+    },
+    {
+      "name": "get_transaction_details",
+      "description": "Fetch the complete record of one transaction, including merchant details, authorisation codes, FX rate and dispute eligibility.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "account_id": {"type": "string", "description": "Internal account identifier the transaction belongs to."},
+          "transaction_id": {"type": "string", "description": "Transaction identifier, e.g. 'txn_0f91ac'."}
+        },
+        "required": ["account_id", "transaction_id"]
+      }
+    },
+    {
+      "name": "create_funds_transfer",
+      "description": "Move money from one of the customer's own accounts to an external or internal destination account. Executes immediately; there is no scheduling option.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "from_account_id": {"type": "string", "description": "Internal identifier of the funding account."},
+          "to_account_number": {"type": "string", "description": "Destination account number or IBAN."},
+          "amount": {"type": "number", "description": "Amount to transfer, in the currency given by 'currency'. Must be > 0."},
+          "currency": {"type": "string", "enum": ["USD", "EUR", "GBP", "INR", "AED"]},
+          "memo": {"type": "string", "maxLength": 140, "description": "Reference shown on both statements."}
+        },
+        "required": ["from_account_id", "to_account_number", "amount", "currency"]
+      }
+    },
+    {
+      "name": "schedule_bill_payment",
+      "description": "Schedule a payment to a registered biller on a future date, optionally repeating monthly. For immediate money movement to an arbitrary account use create_funds_transfer instead.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "account_id": {"type": "string", "description": "Internal identifier of the account to debit."},
+          "biller_id": {"type": "string", "description": "Identifier of a biller already registered on the account, e.g. 'bil_elec_221'."},
+          "amount": {"type": "number", "description": "Amount to pay."},
+          "payment_date": {"type": "string", "format": "date", "description": "Date the payment should leave the account, YYYY-MM-DD."},
+          "autopay": {"type": "boolean", "default": false, "description": "Repeat this payment monthly on the same day of month."}
+        },
+        "required": ["account_id", "biller_id", "amount", "payment_date"]
+      }
+    },
+    {
+      "name": "list_calendar_events",
+      "description": "List the events on one calendar for a single day. Returns summaries only; use get_calendar_event for description, conferencing links and attendee responses.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "calendar_id": {"type": "string", "description": "Calendar identifier or owner email address."},
+          "date": {"type": "string", "format": "date", "description": "The day to list, YYYY-MM-DD."},
+          "timezone": {"type": "string", "description": "IANA timezone for rendering times, e.g. 'Asia/Kolkata'. Defaults to the calendar's own timezone."},
+          "include_declined": {"type": "boolean", "default": false}
+        },
+        "required": ["calendar_id", "date"]
+      }
+    },
+    {
+      "name": "get_calendar_event",
+      "description": "Fetch one calendar event in full: description, location, conferencing link, organiser and per-attendee RSVP status.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "event_id": {"type": "string", "description": "Event identifier, e.g. 'evt_7723bb'."},
+          "calendar_id": {"type": "string", "description": "Calendar the event lives on. Defaults to the primary calendar."}
+        },
+        "required": ["event_id"]
+      }
+    },
+    {
+      "name": "create_calendar_event",
+      "description": "Create a new event on a calendar and optionally invite attendees. Does not check for conflicts.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "calendar_id": {"type": "string", "description": "Calendar to create the event on."},
+          "title": {"type": "string", "description": "Event title shown in the grid."},
+          "start_time": {"type": "string", "format": "date-time", "description": "Start in ISO 8601, e.g. '2027-03-04T14:30:00+05:30'."},
+          "duration_minutes": {"type": "integer", "minimum": 5, "maximum": 1440},
+          "attendees": {"type": "array", "items": {"type": "string", "format": "email"}},
+          "location": {"type": "string"},
+          "visibility": {"type": "string", "enum": ["default", "public", "private"], "default": "default"}
+        },
+        "required": ["calendar_id", "title", "start_time", "duration_minutes"]
+      }
+    },
+    {
+      "name": "track_shipment",
+      "description": "Return the current status and scan history of a single parcel.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "tracking_number": {"type": "string", "description": "Carrier tracking number as printed on the label."},
+          "carrier": {"type": "string", "enum": ["dhl", "fedex", "ups", "bluedart", "delhivery", "usps"]},
+          "include_scan_history": {"type": "boolean", "default": true}
+        },
+        "required": ["tracking_number", "carrier"]
+      }
+    },
+    {
+      "name": "list_shipments",
+      "description": "List parcels on a shipper account filtered by status. Use track_shipment when a specific tracking number is already known.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "account_id": {"type": "string", "description": "Shipper account identifier, e.g. 'shp_3391'."},
+          "status": {"type": "string", "enum": ["created", "in_transit", "out_for_delivery", "delivered", "exception", "returned"]},
+          "since_date": {"type": "string", "format": "date"},
+          "limit": {"type": "integer", "default": 50, "maximum": 200}
+        },
+        "required": ["account_id", "status"]
+      }
+    },
+    {
+      "name": "create_pickup_request",
+      "description": "Book a courier pickup from an address on a given date. Does not create labels or shipments.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "account_id": {"type": "string", "description": "Shipper account identifier to bill the pickup to."},
+          "pickup_address": {"type": "string", "description": "Full street address including postal code."},
+          "pickup_date": {"type": "string", "format": "date"},
+          "package_count": {"type": "integer", "minimum": 1},
+          "service_level": {"type": "string", "enum": ["standard", "express", "same_day"], "default": "standard"},
+          "contact_phone": {"type": "string"}
+        },
+        "required": ["account_id", "pickup_address", "pickup_date", "package_count"]
+      }
+    },
+    {
+      "name": "get_leave_balance",
+      "description": "Return remaining, accrued and carried-over balance for one leave type for one employee.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "employee_id": {"type": "string", "description": "HRIS employee identifier, e.g. 'emp_2048'."},
+          "leave_type": {"type": "string", "enum": ["annual", "sick", "casual", "parental", "bereavement", "unpaid"]},
+          "as_of_date": {"type": "string", "format": "date", "description": "Balance as of this date. Defaults to today."}
+        },
+        "required": ["employee_id", "leave_type"]
+      }
+    },
+    {
+      "name": "create_leave_request",
+      "description": "Submit a leave request for approval. Does not check balance; call get_leave_balance first if the employee may be short.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "employee_id": {"type": "string"},
+          "leave_type": {"type": "string", "enum": ["annual", "sick", "casual", "parental", "bereavement", "unpaid"]},
+          "start_date": {"type": "string", "format": "date"},
+          "end_date": {"type": "string", "format": "date"},
+          "reason": {"type": "string", "maxLength": 500},
+          "half_day": {"type": "boolean", "default": false}
+        },
+        "required": ["employee_id", "leave_type", "start_date", "end_date"]
+      }
+    },
+    {
+      "name": "list_leave_requests",
+      "description": "List leave requests awaiting or already decided by one approving manager.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "manager_id": {"type": "string", "description": "HRIS identifier of the approving manager."},
+          "status": {"type": "string", "enum": ["pending", "approved", "rejected", "cancelled"]},
+          "team_id": {"type": "string"},
+          "start_date_from": {"type": "string", "format": "date"}
+        },
+        "required": ["manager_id", "status"]
+      }
+    },
+    {
+      "name": "list_support_tickets",
+      "description": "List tickets in a queue filtered by status. Summaries only; use get_support_ticket for the conversation thread.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "queue_id": {"type": "string", "description": "Queue identifier, e.g. 'q_billing'."},
+          "status": {"type": "string", "enum": ["new", "open", "pending", "on_hold", "solved", "closed"]},
+          "priority": {"type": "string", "enum": ["low", "normal", "high", "urgent"]},
+          "assignee_id": {"type": "string"}
+        },
+        "required": ["queue_id", "status"]
+      }
+    },
+    {
+      "name": "get_support_ticket",
+      "description": "Fetch one ticket with its full comment thread, requester, SLA clock and custom fields.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {"type": "string", "description": "Ticket identifier, e.g. 'TKT-88120'."},
+          "include_private_notes": {"type": "boolean", "default": false}
+        },
+        "required": ["ticket_id"]
+      }
+    },
+    {
+      "name": "create_support_ticket",
+      "description": "Open a new support ticket on behalf of a customer.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "customer_id": {"type": "string", "description": "CRM customer identifier, e.g. 'cus_5512'."},
+          "subject": {"type": "string", "maxLength": 120},
+          "description": {"type": "string", "description": "Body of the first ticket comment."},
+          "priority": {"type": "string", "enum": ["low", "normal", "high", "urgent"]},
+          "product_area": {"type": "string", "enum": ["billing", "account_access", "hardware", "mobile_app", "api", "other"]}
+        },
+        "required": ["customer_id", "subject", "description", "priority"]
+      }
+    },
+    {
+      "name": "add_ticket_comment",
+      "description": "Append a public reply or an internal note to an existing ticket. Does not change ticket status.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {"type": "string"},
+          "body": {"type": "string", "description": "Comment text."},
+          "visibility": {"type": "string", "enum": ["public", "internal"]},
+          "author_id": {"type": "string"}
+        },
+        "required": ["ticket_id", "body", "visibility"]
+      }
+    },
+    {
+      "name": "list_home_devices",
+      "description": "List smart devices registered to a home, optionally narrowed to a room or device type.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "home_id": {"type": "string", "description": "Home identifier, e.g. 'home_main'."},
+          "room": {"type": "string", "description": "Room name as configured, e.g. 'kitchen'."},
+          "device_type": {"type": "string", "enum": ["light", "thermostat", "lock", "camera", "plug", "sensor"]},
+          "online_only": {"type": "boolean", "default": false}
+        },
+        "required": ["home_id"]
+      }
+    },
+    {
+      "name": "set_thermostat_target",
+      "description": "Set the target temperature and operating mode of one thermostat.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "device_id": {"type": "string", "description": "Thermostat device identifier."},
+          "target_temperature_c": {"type": "number", "minimum": 5, "maximum": 35},
+          "mode": {"type": "string", "enum": ["heat", "cool", "auto", "off"]},
+          "hold_until": {"type": "string", "format": "date-time"}
+        },
+        "required": ["device_id", "target_temperature_c", "mode"]
+      }
+    },
+    {
+      "name": "set_light_state",
+      "description": "Turn one light on or off and optionally set its brightness and colour temperature.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "device_id": {"type": "string", "description": "Light device identifier."},
+          "power_state": {"type": "string", "enum": ["on", "off"]},
+          "brightness_pct": {"type": "integer", "minimum": 1, "maximum": 100},
+          "color_temp_k": {"type": "integer", "minimum": 2200, "maximum": 6500}
+        },
+        "required": ["device_id", "power_state"]
+      }
+    }
+  ]
+}
