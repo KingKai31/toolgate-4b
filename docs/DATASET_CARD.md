@@ -108,9 +108,29 @@ The bolded row is the one that matters most. A `CLARIFY` target whose value is
 actually present in the request teaches precisely the false-asking behaviour
 this dataset exists to remove, and no amount of volume compensates for it.
 
-The presence detector behind that check is deliberately conservative: it
-prefers dropping a good row to keeping a bad one, and every drop is logged, so
-the cost of over-dropping is visible in the funnel rather than hidden.
+### What the filter does and does not guarantee
+
+Measured on a hand-built fixture of 14 rows (`tests/validator_fixture.jsonl`,
+10 deliberately broken, 4 correct) the filter kept **4 of 4** good rows and
+caught **9 of 10** broken ones.
+
+The guarantees are asymmetric, and the asymmetry is worth stating plainly:
+
+- **Structural checks are exact.** A surviving `CLARIFY` always names a real
+  parameter that is in the `required` array of a tool visible in that row's own
+  system message. A surviving `CALL` always names a visible tool, supplies
+  every required parameter, invents none, and contains no placeholder value.
+- **The semantic check is a heuristic.** It detects whether the field's *name*
+  appears in the request, so it cannot tell that "Hyderabad" supplies
+  `destination_city`. That was the single miss on the fixture: a `CLARIFY`
+  asking for a field whose value is present only as a proper noun survives.
+
+One bug found by that fixture is worth recording, because it would have been
+invisible otherwise: the presence check originally scanned the system message
+as well. The system message carries the tool schemas, so every parameter name
+appears in it verbatim, every field looked supplied, and **every legitimate
+`CLARIFY` row was being rejected**. The fixture caught it before a single real
+row was filtered.
 
 ## Relationship to the evaluation set
 

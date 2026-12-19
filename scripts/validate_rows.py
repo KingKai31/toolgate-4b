@@ -97,6 +97,18 @@ _TOKEN = re.compile(r"[A-Za-z0-9]+")
 def value_present(field, text):
     """Heuristic: does the request plausibly supply this field?
 
+    KNOWN LIMITATION, measured on a hand-built fixture: this matches on the
+    field's NAME appearing in the request, so it cannot tell that "Hyderabad"
+    supplies `destination_city`. A CLARIFY row asking for a field whose value
+    is present only as a proper noun passes this check. On the fixture the
+    filter caught 9 of 10 deliberately broken rows and kept 4 of 4 good ones;
+    the miss was exactly this case.
+
+    The consequence is that the structural guarantees below are strong - a
+    surviving CLARIFY always names a real REQUIRED parameter of a visible tool
+    - while the semantic guarantee is weaker. Stated in the dataset card
+    rather than implied away.
+
     Deliberately conservative. It only reports present when the field's own
     word-stem appears AND something value-shaped follows nearby, or when the
     field name itself is echoed. A false 'present' drops a good row; a false
@@ -131,7 +143,13 @@ def check_row(row, idx):
         return False, err, {}
 
     tools = extract_tools(msgs)
-    user_text = " ".join(m.get("content") or "" for m in msgs if m.get("role") in ("user", "system"))
+    # Presence detection must NOT see the system message. The system message
+    # carries the tool schemas, so every parameter name and its description
+    # appear there verbatim - scanning it makes every field look supplied and
+    # silently rejects every legitimate CLARIFY row. Only what the user and
+    # the tool results actually said counts.
+    user_text = " ".join(m.get("content") or "" for m in msgs
+                         if m.get("role") in ("user", "tool"))
 
     meta = {"action": act, "n_tools": len(tools)}
 
