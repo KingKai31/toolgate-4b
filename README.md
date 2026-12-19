@@ -1,6 +1,6 @@
 # ToolGate-4B
 
-**A Qwen3-4B LoRA that answers a tool-use request with one of four actions —
+**A Qwen3.5-4B LoRA that answers a tool-use request with one of four actions —
 `CALL`, `CLARIFY`, `REFUSE`, `TEXT` — and, when it clarifies, names the exact
 schema parameter it is missing.**
 
@@ -46,7 +46,7 @@ work is.
 
 ## The gap this addresses
 
-Qwen3-4B produces syntactically valid tool calls far more reliably than it
+Qwen3.5-4B produces syntactically valid tool calls far more reliably than it
 notices a required parameter is absent. The syntax is solved; the judgement is
 not. A model that formats perfectly and invents the account number is worse
 than one that fails to parse, because the malformed one fails loudly.

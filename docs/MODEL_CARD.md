@@ -1,6 +1,6 @@
 ---
 license: apache-2.0
-base_model: Qwen/Qwen3-4B
+base_model: Qwen/Qwen3.5-4B
 base_model_relation: adapter
 library_name: peft
 pipeline_tag: text-generation
@@ -17,7 +17,7 @@ tags:
 
 # ToolGate-4B
 
-A LoRA adapter that replaces "always call a tool" with a four-way decision —
+A LoRA adapter on **Qwen3.5-4B** that replaces "always call a tool" with a four-way decision —
 `CALL`, `CLARIFY`, `REFUSE`, `TEXT` — where `CLARIFY` must name the exact
 parameter from the tool's JSON schema that it is missing.
 
@@ -173,14 +173,14 @@ before acting on it.
 
 | | |
 |---|---|
-| Base | `Qwen/Qwen3-4B` |
+| Base | `Qwen/Qwen3.5-4B` (4.66B params) |
 | Method | LoRA SFT |
-| Rank / alpha / dropout | FILL |
-| Target modules | FILL |
-| Epochs / LR / schedule | FILL |
+| Rank / alpha / dropout | 16 / 32 / 0 |
+| Target modules | q, k, v, o, gate, up, down projections |
+| Epochs / LR / schedule | 3 / 5e-5 / cosine, warmup 0.03, min_lr_ratio 0.1 |
 | Loss | assistant tokens only |
 | Seed | FILL |
-| Dataset | FILL rows, SHA256 FILL |
+| Dataset | `tool_use_action_decisions`, 1,361 rows, no augmentation |
 | Platform | Adaption — Invent a Dataset (generation), AutoScientist (LoRA SFT), Visualize (analysis) |
 
 ## License

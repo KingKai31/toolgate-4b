@@ -17,7 +17,7 @@ turn_end = [json.loads(l) for l in parts["turnend"].splitlines() if l.strip()]
 pool     = json.loads(parts["tools"])
 print(f"gold items {len(gold)}, turn-end {len(turn_end)}, tools {len(pool['tools'])}")
 
-MODEL = os.environ.get("BASE_MODEL", "Qwen/Qwen3-4B-Base")
+MODEL = os.environ.get("BASE_MODEL", "Qwen/Qwen3.5-4B")
 MAX_NEW = 96
 
 # ----------------------------------------------------------------- prompting
