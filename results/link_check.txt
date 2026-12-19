@@ -1,0 +1,24 @@
+Logged-out link verification
+Run from a machine with no Hugging Face session, no cookies, no token.
+This is the equivalent of the incognito check in docs/RELEASE_CHECKLIST.md,
+done properly rather than from a signed-in browser where a private repo looks
+fine and 404s for everyone else.
+
+2026-12-19T16:02:25Z
+
+200  https://huggingface.co/Anannya31/adaption_tool_use_action_decisions
+200  https://huggingface.co/datasets/Anannya31/adaption-tool-use-action-decisions
+200  https://huggingface.co/Anannya31/adaption_tool_use_action_decisions/resolve/main/adapter_model.safetensors
+
+The third line is the one that matters: the adapter weights themselves are
+fetchable by an anonymous stranger. Open weights, verified, not assumed.
+
+Repo contents confirmed via the Hugging Face API:
+  adapter_model.safetensors, adapter_config.json, config.json,
+  tokenizer.json, tokenizer_config.json, special_tokens_map.json,
+  chat_template.jinja, preprocessor_config.json, processor_config.json,
+  trainer_state.json, training-metrics.png, win-rates.png, README.md
+
+Not yet published: Kaggle (awaiting the account owner's OAuth approval) and
+GitHub (repo not created). Both are recorded as outstanding rather than
+implied complete.
