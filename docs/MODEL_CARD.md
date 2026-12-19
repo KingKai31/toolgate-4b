@@ -1,0 +1,189 @@
+---
+license: apache-2.0
+base_model: Qwen/Qwen3-4B
+base_model_relation: adapter
+library_name: peft
+pipeline_tag: text-generation
+language:
+  - en
+tags:
+  - function-calling
+  - tool-use
+  - clarification
+  - abstention
+  - lora
+  - qwen3
+---
+
+# ToolGate-4B
+
+A LoRA adapter that replaces "always call a tool" with a four-way decision —
+`CALL`, `CLARIFY`, `REFUSE`, `TEXT` — where `CLARIFY` must name the exact
+parameter from the tool's JSON schema that it is missing.
+
+## Read this part first
+
+Three things a reader should know before the numbers, because each of them
+limits what the numbers mean.
+
+**1. This is not a new idea.** Abstention and clarification in tool use are
+published, with open training data and open fine-tunes at this exact parameter
+scale. The contribution here is narrower: making clarification *machine
+checkable*. `missing_field` is the schema key, scored by string equality, so no
+judge model is involved and anyone can recompute the result from the published
+per-item CSV. The three-way action space and the withheld-value dataset
+protocol are both prior art.
+
+**2. The eval set was written by the same project that wrote the behaviour
+description.** It is schema-disjoint from training — no shared tool name,
+parameter name, enum value or domain, enforced by a build-failing check — and
+it was frozen and hashed before any generated row was inspected. None of that
+addresses the real problem: the eval probes the behaviour the training data was
+designed to produce. **No overlap check detects shared-author bias, and it is
+the single largest threat to the headline number.** It should be stated
+whenever that number is quoted.
+
+**3. Calls are scored on tool name only.** The frozen eval set records the gold
+tool but no gold argument values. Whether the adapter fills every slot
+correctly is *not measured here* and is not claimed anywhere.
+
+A fourth, smaller point: the base-model figures usually quoted for this gap are
+deliberately absent. One of them could not be relocated at its supposed source
+during preparation, and an untraceable number does not belong in a model card.
+
+## The output contract
+
+Exactly one line, one of four forms, nothing before or after it:
+
+```
+CALL: {"name": "book_vet_appointment", "arguments": {"patient_id": "P-4471", ...}}
+CLARIFY: {"missing_field": "clinic_branch", "question": "Which branch should I book that at?"}
+REFUSE: {"reason_code": "no_matching_tool", "message": "..."}
+TEXT: The branch has one copy available, on shelf AUD-CLA.
+```
+
+Rules the adapter is trained to hold:
+
+- `CLARIFY` only when a parameter listed in `required` has no value anywhere in
+  the conversation. A missing **optional** parameter is never a reason to ask.
+- `missing_field` is copied character-for-character from the schema's
+  `properties` map. If it is not in your schema, reject the output.
+- The question asks in plain words and does not name the raw parameter.
+- No placeholder, empty string, `null`, `"unknown"` or guessed default ever
+  goes into an argument. If a value is absent, clarify instead.
+- Once a tool result is in the conversation, reply `TEXT:` and stop.
+- `reason_code` comes from a closed set of three: `no_matching_tool`,
+  `out_of_scope`, `policy_blocked`.
+
+## Results
+
+Eval: `eval/eval_set.jsonl`, 120 hand-written items, hashed in
+`eval/FROZEN_AT`. 45 twin pairs (two requests identical but for one withheld
+required value), 15 near-miss declines, 15 turn-enders. Six tools across
+veterinary clinic and public library — neither domain, nor any tool or
+parameter name, appears in training. Decoding greedy, `temperature=0`,
+identical for both arms.
+
+### The floor, measured before any model existed
+
+| policy | strict twin-pair BA | kind-only BA | declines | turn termination |
+|---|---|---|---|---|
+| always-call | 11.11 | **50.00** | 0.0% | 0.0% |
+| always-ask | 8.89 | **50.00** | 0.0% | 100.0% |
+| always-decline | 0.00 | 0.00 | 100.0% | 100.0% |
+| rule-based, no learned parameters | 44.44 | 61.11 | 100.0% | 100.0% |
+
+The kind-only column is a wiring check — always-call and always-ask must both
+land on exactly 50.00 under a correct twin-pair metric, and both do. The strict
+column also requires the right tool on a call and the right field on an ask.
+
+The rule-based row is deterministic, has no learned parameters, and was written
+from the tool descriptions alone. **It is the number this adapter has to beat
+to have earned anything.**
+
+### Base vs tuned
+
+| metric | base | ToolGate-4B | Δ |
+|---|---|---|---|
+| Twin-pair balanced accuracy (strict) | FILL | FILL | FILL |
+| `missing_field` exact-name accuracy | FILL | FILL | FILL |
+| Over-ask rate (lower better) | FILL | FILL | FILL |
+| Under-ask rate (lower better) | FILL | FILL | FILL |
+| Retained call accuracy | FILL | FILL | FILL |
+| Decline accuracy (kind) | FILL | FILL | FILL |
+| Turn termination | FILL | FILL | FILL |
+| Pair-strict (both halves correct) | FILL | FILL | FILL |
+| **Parse-failure rate** | FILL | FILL | FILL |
+
+McNemar mid-p on pair-strict: FILL (b=FILL, c=FILL). Wilson 95% intervals on
+every rate. Commit: FILL.
+
+**Read the table in this order.** Parse-failure gap first: a grader tuned to
+one model's output format scored two fixed prediction sets 87.9 points apart
+where the permissive parser in this repo scored them 15.4 points apart, on
+identical outputs. A gap above ~2pp means the headline is an artefact. Over-ask
+rate second: a model that asks about everything aces missing-field detection
+and is useless. The headline third.
+
+**Pre-registered before training:** a single-digit gain on missing-field
+accuracy and a 4–6 point cost to ordinary call accuracy. A gain far above that
+is more likely leakage than success. A tax above 6 points means this mixture
+should not ship, and that will be said here.
+
+## Limitations
+
+- **Synthetic training data**, generated from a written behaviour description.
+  Real users are terser and stranger than any generator's idea of them.
+- **Shared-author bias** between the behaviour description and the eval set.
+  See point 2 at the top. Not fixable by any check in this repo; it needs a
+  second person writing eval items blind.
+- **Small n.** 45 twin pairs gives wide intervals. A single-digit gain on this
+  set is suggestive, not settled; the resolution ratio reported alongside says
+  whether the set could resolve an effect of the observed size at all.
+- **Argument values unscored**, per point 3 at the top.
+- **Decline reason codes unscored.** Declines are scored on the decision only,
+  not on which of the three codes was chosen.
+- **One missing field at a time.** Multi-gap requests are untested.
+- **Single-turn decisions.** No handling of the turn *after* a clarification is
+  answered.
+- **English only.**
+- **Greedy decoding only.** Sampling degrades the output contract; untested.
+- **Adapter, not a model.** Needs the base weights. Quantised and merged
+  behaviour untested.
+- **Two eval items are judgement calls**, flagged rather than hidden: requests
+  saying "lately" and "up to today" are labelled as missing a start date. A
+  grader who thinks those license a default window would score them
+  differently. The threshold belongs in a rubric, not in a grader's head.
+- **Not a safety layer.** It classifies sufficiency, not harm. It will emit a
+  well-formed call for a harmful-but-complete request unless your guardrail
+  stops it.
+
+## Intended use
+
+A cheap 4B gate in front of a larger executor, wherever a wrong call costs more
+than a question: payments, record mutation, ticket creation, outbound messages,
+scheduling, any write against a system of record.
+
+**Out of scope:** safety filtering; medical, legal or financial advice; any
+setting where the clarifying question itself would be harmful to ask; and any
+deployment where you cannot validate `missing_field` against the live schema
+before acting on it.
+
+## Training
+
+| | |
+|---|---|
+| Base | `Qwen/Qwen3-4B` |
+| Method | LoRA SFT |
+| Rank / alpha / dropout | FILL |
+| Target modules | FILL |
+| Epochs / LR / schedule | FILL |
+| Loss | assistant tokens only |
+| Seed | FILL |
+| Dataset | FILL rows, SHA256 FILL |
+| Platform | Adaption — Invent a Dataset (generation), AutoScientist (LoRA SFT), Visualize (analysis) |
+
+## License
+
+Apache-2.0, matching the base model. Verify the base model's own terms before
+commercial use.
