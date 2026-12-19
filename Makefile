@@ -14,7 +14,10 @@ reproduce: test gold floor
 	@echo "Headline tables: results/baselines/"
 
 ## test: harness self-test and row-filter fixture
-test:
+verify:
+	$(PY) scripts/verify_eval_set.py
+
+test: verify
 	$(PY) -m tests.test_eval
 	@echo "--- row filter against its fixture (expect 4 kept, 9 rejected) ---"
 	-@$(PY) scripts/validate_rows.py --in tests/validator_fixture.jsonl \
