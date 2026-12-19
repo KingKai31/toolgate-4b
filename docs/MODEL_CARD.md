@@ -199,14 +199,31 @@ before acting on it.
 |---|---|
 | Base | `Qwen/Qwen3.5-4B` (4.66B params) |
 | Method | LoRA SFT |
-| Rank / alpha / dropout | 16 / 32 / 0 |
+| Rank / alpha / dropout | **32 / 64 / 0** (see note) |
 | Target modules | q, k, v, o, gate, up, down projections |
-| Epochs / LR / schedule | 3 / 5e-5 / cosine, warmup 0.03, min_lr_ratio 0.1 |
+| Epochs / LR / schedule | 3 / **1e-4** / cosine, warmup 0.1, min_lr_ratio 0.1 |
 | Loss | assistant tokens only |
 | Seed | FILL |
 | Dataset | `tool_use_action_decisions`, 1,361 rows, no augmentation |
 | Trained model id | `adaption_qwen3_5_4b_tool_use_action_decision_3448d877` |
 | Platform win rate | base 47, adapted 53 (platform's own split) |
+| Precision | BF16 mixed; adapter saved from FP32 master weights, unquantised |
+| Release | LoRA adapter only, not merged |
+| Job id | `ae37fa9c-0643-46ca-8925-94135522d569` |
+
+**Note on the hyperparameters.** The recipe submitted was rank 16, alpha 32,
+learning rate 5e-5. **AutoScientist searched around it and kept a different
+configuration** — rank 32, alpha 64, learning rate 1e-4 — selected on its own
+win rate. The figures above are what actually ran, read from the published
+`README.md` on the model repo, not what was requested.
+
+Two things follow. The only change of mine that survived the search is
+`n_epochs: 3`; the rank, alpha and learning rate are the platform's choices.
+And the configuration that won sits at `lr * alpha / sqrt(r)` = 1.13e-3,
+roughly twice a commonly cited stability ceiling of 5e-4 for this family —
+a rule of thumb that the search's own win-rate measurement evidently did not
+agree with. Recorded because an earlier version of this card stated the
+requested values as though they were the actual ones, which was wrong.
 | Platform | Adaption — Invent a Dataset (generation), AutoScientist (LoRA SFT), Visualize (analysis) |
 
 ## License
