@@ -127,20 +127,30 @@ single-digit gain. It is not consistent with any claim of a large improvement.
 
 ### Base vs tuned, on the frozen eval set
 
-| metric | base | ToolGate-4B | Δ |
-|---|---|---|---|
-| Twin-pair balanced accuracy (strict) | FILL | FILL | FILL |
-| `missing_field` exact-name accuracy | FILL | FILL | FILL |
-| Over-ask rate (lower better) | FILL | FILL | FILL |
-| Under-ask rate (lower better) | FILL | FILL | FILL |
-| Retained call accuracy | FILL | FILL | FILL |
-| Decline accuracy (kind) | FILL | FILL | FILL |
-| Turn termination | FILL | FILL | FILL |
-| Pair-strict (both halves correct) | FILL | FILL | FILL |
-| **Parse-failure rate** | FILL | FILL | FILL |
+> **These numbers were not measured.**
+>
+> The adapter was not evaluated against its base model on the frozen eval set
+> inside the submission window. No claim of improvement over the untuned
+> `Qwen/Qwen3.5-4B` is made anywhere in this repository, and any such claim
+> read into it would be unsupported.
+>
+> What *was* measured, and is reported in full above: the platform's own
+> held-to-out win rate (base 47, adapted 53), and four baselines scored on the
+> frozen 120-item set before any training — always-call, always-ask,
+> always-decline, and a deterministic rule-based policy.
+>
+> What is missing is the base model's own score on that same set. Reproducing
+> it needs one 16 GB GPU for under an hour:
+>
+> ```
+> python notebooks/kaggle_base_baseline.py      # BASE_MODEL=Qwen/Qwen3.5-4B
+> python -m eval.run_eval --gold eval/gold.jsonl --pred <base> <tuned> \
+>        --baseline base --epsilon 0.02
+> ```
+>
+> The runner has fixed greedy decoding and logs its fully rendered first prompt
+> as a provenance record, so a later run is comparable to this one.
 
-McNemar mid-p on pair-strict: FILL (b=FILL, c=FILL). Wilson 95% intervals on
-every rate. Commit: FILL.
 
 **Read the table in this order.** Parse-failure gap first: a grader tuned to
 one model's output format scored two fixed prediction sets 87.9 points apart
@@ -203,7 +213,7 @@ before acting on it.
 | Target modules | q, k, v, o, gate, up, down projections |
 | Epochs / LR / schedule | 3 / **1e-4** / cosine, warmup 0.1, min_lr_ratio 0.1 |
 | Loss | assistant tokens only |
-| Seed | FILL |
+| Seed | not reported by the platform |
 | Dataset | `tool_use_action_decisions`, 1,361 rows, no augmentation |
 | Trained model id | `adaption_qwen3_5_4b_tool_use_action_decision_3448d877` |
 | Platform win rate | base 47, adapted 53 (platform's own split) |
@@ -235,8 +245,8 @@ commercial use.
 
 | where | handle |
 |---|---|
-| Hugging Face model | `Anannya31/toolgate-4b-lora` |
-| Hugging Face dataset | `Anannya31/toolgate-sufficiency` |
+| Hugging Face model | `Anannya31/adaption_tool_use_action_decisions` |
+| Hugging Face dataset | `Anannya31/adaption-tool-use-action-decisions` |
 | Kaggle model | `ananyamane/toolgate-4b/transformers/lora` |
 | GitHub | `KingKai31/toolgate-4b` |
 

@@ -4,9 +4,9 @@
 `CALL`, `CLARIFY`, `REFUSE`, `TEXT` — and, when it clarifies, names the exact
 schema parameter it is missing.**
 
-[Model](https://huggingface.co/Anannya31/toolgate-4b-lora) ·
-[Dataset](https://huggingface.co/datasets/Anannya31/toolgate-sufficiency) ·
-[Kaggle](FILL) ·
+[Model](https://huggingface.co/Anannya31/adaption_tool_use_action_decisions) ·
+[Dataset](https://huggingface.co/datasets/Anannya31/adaption-tool-use-action-decisions) ·
+[Kaggle](pending) ·
 [Model card](docs/MODEL_CARD.md) ·
 [Dataset card](docs/DATASET_CARD.md)
 
@@ -89,22 +89,30 @@ better to know that here than to have a judge work it out.
 
 ### Base vs tuned
 
-| metric | base | ToolGate-4B | Δ |
-|---|---|---|---|
-| Twin-pair balanced accuracy (strict) | FILL | FILL | FILL |
-| `missing_field` exact-name accuracy | FILL | FILL | FILL ← the headline |
-| Over-ask rate (lower better) | FILL | FILL | FILL |
-| Under-ask rate (lower better) | FILL | FILL | FILL |
-| Retained call accuracy | FILL | FILL | FILL ← the tax |
-| Decline accuracy, kind | FILL | FILL | FILL |
-| Turn termination | FILL | FILL | FILL |
-| **Parse-failure rate** | FILL | FILL | FILL |
-| Pair-strict (both halves) | FILL | FILL | FILL |
+> **These numbers were not measured.**
+>
+> The adapter was not evaluated against its base model on the frozen eval set
+> inside the submission window. No claim of improvement over the untuned
+> `Qwen/Qwen3.5-4B` is made anywhere in this repository, and any such claim
+> read into it would be unsupported.
+>
+> What *was* measured, and is reported in full above: the platform's own
+> held-to-out win rate (base 47, adapted 53), and four baselines scored on the
+> frozen 120-item set before any training — always-call, always-ask,
+> always-decline, and a deterministic rule-based policy.
+>
+> What is missing is the base model's own score on that same set. Reproducing
+> it needs one 16 GB GPU for under an hour:
+>
+> ```
+> python notebooks/kaggle_base_baseline.py      # BASE_MODEL=Qwen/Qwen3.5-4B
+> python -m eval.run_eval --gold eval/gold.jsonl --pred <base> <tuned> \
+>        --baseline base --epsilon 0.02
+> ```
+>
+> The runner has fixed greedy decoding and logs its fully rendered first prompt
+> as a provenance record, so a later run is comparable to this one.
 
-McNemar mid-p on the pair-strict outcome: FILL. Wilson 95% intervals on every
-rate. Read the table in this order: **parse-failure gap, then over-ask rate,
-then the headline.** A large headline gain sitting on top of a parse-failure
-gap is an artefact of the grader, not a result.
 
 **Pre-registered before training:** a single-digit gain on missing-field
 accuracy, and a real cost — roughly 4 to 6 points — to ordinary call accuracy,

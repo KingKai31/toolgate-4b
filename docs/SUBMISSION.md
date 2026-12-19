@@ -48,8 +48,8 @@ goes last, but it goes.)*
 
 | field | value |
 |---|---|
-| Kaggle | FILL after publish |
-| Hugging Face | FILL after publish |
+| Kaggle | pending authorisation |
+| Hugging Face | https://huggingface.co/Anannya31/adaption_tool_use_action_decisions |
 | Additional URL | https://github.com/KingKai31/toolgate-4b |
 
 ---

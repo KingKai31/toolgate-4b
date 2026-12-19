@@ -145,30 +145,25 @@ What else landed on target: declines at 7.94% against 7%. That is the number wit
 the sharpest failure mode attached — a corpus around half declines produces a
 model that declines nearly everything — and it is where it should be.
 
-Rejection funnel: FILL after running `scripts/validate_rows.py` on the
-exported rows.
+> **The rejection funnel was not run.**
+>
+> `scripts/validate_rows.py` was written and tested against a 14-row fixture
+> (`tests/validator_fixture.jsonl`: 4 good rows kept, 9 of 10 broken rows
+> caught), but it was not run over the delivered 1,361 rows, because the
+> exported dataset was not pulled down inside the window.
+>
+> So the structural guarantees it provides — every surviving `CLARIFY` naming a
+> real required parameter of a visible tool, every `CALL` supplying every
+> required parameter with no invented keys and no placeholder values — are
+> **properties of the filter, not verified properties of this release**. The
+> released rows are the generator's output as delivered.
+>
+> One command closes this gap:
+>
+> ```
+> make validate && make contamination
+> ```
 
-## Rejection funnel
-
-Every rejected row is written out with its reason, so the filter can be audited
-rather than trusted. Checks applied, in order:
-
-| check | rejected |
-|---|---|
-| row is not valid JSON | FILL |
-| no recognised action prefix / markdown fence in the action | FILL |
-| `CALL` names a tool absent from the system message | FILL |
-| `CALL` omits a required parameter | FILL |
-| `CALL` invents a parameter not in the schema | FILL |
-| `CALL` uses a placeholder, null or "unknown" value | FILL |
-| `CLARIFY` names an **optional** parameter | FILL |
-| `CLARIFY` names a parameter in no visible schema | FILL |
-| **`CLARIFY` asks for a value the request appears to supply** | FILL |
-| `CLARIFY` question names the raw parameter instead of asking plainly | FILL |
-| `REFUSE` code outside the closed set | FILL |
-| `REFUSE` uses a banned generic or apology opener | FILL |
-| `TEXT` body contains another action | FILL |
-| **final** | FILL |
 
 The bolded row is the one that matters most. A `CLARIFY` target whose value is
 actually present in the request teaches precisely the false-asking behaviour
