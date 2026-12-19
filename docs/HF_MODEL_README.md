@@ -40,9 +40,10 @@ description.** It is schema-disjoint from training — no shared tool name,
 parameter name, enum value or domain, enforced by a build-failing check — and
 it was frozen and hashed before any generated row was inspected. None of that
 addresses the real problem: the eval probes the behaviour the training data was
-designed to produce. **No overlap check detects shared-author bias, and it is
-the single largest threat to the headline number.** It should be stated
-whenever that number is quoted.
+designed to produce. **No overlap check detects shared-author bias.** It is the largest threat to
+any number computed from this eval set, and it should be stated whenever one
+is quoted — including the baseline figures below, which were measured on this
+same set.
 
 **3. Calls are scored on tool name only.** The frozen eval set records the gold
 tool but no gold argument values. Whether the adapter fills every slot
@@ -112,10 +113,9 @@ AutoScientist reports a head-to-head **win rate on its own held-out split**:
 | adapted (this adapter) | **53** |
 
 That is a **6-point margin, and it is modest** — 53 against 47 is close to a
-coin flip. It is reported here first, before anything measured in this repo,
-because it is the number the platform computed without any involvement from
-the author, and burying it under a more flattering one would be the obvious
-way to mislead.
+coin flip. It is reported plainly rather than tucked away, because it is the only
+head-to-head figure here that was computed without any involvement from the
+author, and softening it would be the obvious way to mislead.
 
 Two things it is not. It is **not** the metric this project is about: it is a
 general pairwise preference over the platform's split, not slot-level
@@ -136,7 +136,7 @@ single-digit gain. It is not consistent with any claim of a large improvement.
 > read into it would be unsupported.
 >
 > What *was* measured, and is reported in full above: the platform's own
-> held-to-out win rate (base 47, adapted 53), and four baselines scored on the
+> held-out win rate (base 47, adapted 53), and four baselines scored on the
 > frozen 120-item set before any training — always-call, always-ask,
 > always-decline, and a deterministic rule-based policy.
 >
